@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudi Arabia Wonders</title>
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary-color: #245953;
+            --secondary-color: #408E91;
+            --accent-color: #E49393;
+            --light-color: #D8D8D8;
+            --dark-color: #1A1A1A;
+            --holy-color: #2E8B57;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto;
+        }
+        
+        .holy-title {
+            color: var(--holy-color);
+        }
+        
+        .holy-title::after {
+            background-color: var(--holy-color);
+        }
+        
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .place-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .holy-card {
+            border: 2px solid var(--holy-color);
+        }
+        
+        .place-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .place-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .place-info {
+            padding: 1.5rem;
+        }
+        
+        .place-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .holy-place {
+            color: var(--holy-color);
+        }
+        
+        .place-location {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .holy-location {
+            color: var(--holy-color);
+        }
+        
+        .place-location i {
+            margin-right: 0.5rem;
+        }
+        
+        .place-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .holy-btn {
+            background-color: var(--holy-color);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .holy-btn:hover {
+            background-color: #3CB371;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        #search-input {
+            padding: 0.8rem 1rem;
+            width: 60%;
+            max-width: 500px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        #search-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        #search-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .about-section {
+            background-color: var(--light-color);
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .footer-links li {
+            margin: 0 1rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin: 1rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0 1rem;
+            }
+            
+            .places-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #search-input {
+                width: 70%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Saudi Arabia Wonders</h1>
+            <p class="tagline">Discover the breathtaking beauty and rich heritage of the Kingdom</p>
+            <a href="#places" class="btn">Explore Now</a>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Saudi Arabia Wonders</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#holy-cities">Holy Cities</a></li>
+                <li><a href="#places">Tourist Places</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container" id="holy-cities">
+        <h2 class="section-title holy-title">The Holy Cities</h2>
+        
+        <div class="places-grid">
+            <div class="place-card holy-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Al-Masjid_al-%E1%B8%A4ar%C4%81m_and_the_Ka%27bah.jpg/1200px-Al-Masjid_al-%E1%B8%A4ar%C4%81m_and_the_Ka%27bah.jpg" alt="Makkah" class="place-img">
+                <div class="place-info">
+                    <h3 class="place-title holy-place">Makkah Al-Mukarramah</h3>
+                    <p class="place-location holy-location"><i class="fas fa-map-marker-alt"></i> Makkah Province</p>
+                    <p class="place-description">The holiest city in Islam, home to the Kaaba in Al-Masjid al-Haram. It is the direction Muslims face during prayer and the destination of the annual Hajj pilgrimage. The city is restricted to Muslims only. The Great Mosque of Makkah can accommodate over two million worshippers.</p>
+                    <a href="#" class="btn holy-btn">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="place-card holy-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Medina_-_panoramio.jpg/1200px-Medina_-_panoramio.jpg" alt="Madinah" class="place-img">
+                <div class="place-info">
+                    <h3 class="place-title holy-place">Madinah Al-Munawwarah</h3>
+                    <p class="place-location holy-location"><i class="fas fa-map-marker-alt"></i> Madinah Province</p>
+                    <p class="place-description">The second holiest city in Islam, home to Al-Masjid an-Nabawi (the Prophet's Mosque) which contains the tomb of Prophet Muhammad (PBUH). Like Makkah, entry to the city's central area is restricted to Muslims only. The city was the destination of the Prophet's migration (Hijrah) and served as the capital of the first Islamic state.</p>
+                    <a href="#" class="btn holy-btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="places">
+        <h2 class="section-title">Explore Saudi Arabia's Wonders</h2>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search for places...">
+            <button id="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+        
+        <div class="places-grid" id="places-container">
+            <!-- Places will be added dynamically with JavaScript -->
+        </div>
+    </div>
+    
+    <div class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About Saudi Arabia</h2>
+                <p>Saudi Arabia is a land of rich history, breathtaking landscapes, and vibrant culture. From the modern skyscrapers of Riyadh to the ancient ruins of Al-Ula, the country offers a unique blend of tradition and modernity. With its diverse geography ranging from red sand deserts to pristine beaches and majestic mountains, Saudi Arabia is a treasure trove waiting to be explored.</p>
+                <p>The Kingdom is also home to the two holiest cities in Islam - Makkah and Madinah - which attract millions of Muslim pilgrims annually. Saudi Arabia has recently opened its doors to international tourists, offering e-visas and developing world-class tourism infrastructure. Whether you're interested in history, adventure, nature, or culture, Saudi Arabia has something for every traveler.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer id="contact">
+        <h3>Saudi Arabia Wonders</h3>
+        <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#holy-cities">Holy Cities</a></li>
+            <li><a href="#places">Tourist Places</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2023 Saudi Arabia Wonders. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript for the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tourism places data
+            const places = [
+                {
+                    title: "Al-Ula",
+                    location: "Medina Province",
+                    image: "https://images.unsplash.com/photo-1580502304784-8985b7eb7260?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "Al-Ula is home to the spectacular Madain Saleh, Saudi Arabia's first UNESCO World Heritage Site. The ancient Nabatean city features well-preserved tombs carved into sandstone mountains, similar to Petra in Jordan but with far fewer visitors.",
+                    link: "#"
+                },
+                {
+                    title: "Riyadh",
+                    location: "Riyadh Province",
+                    image: "https://images.unsplash.com/photo-1581866339067-afe0f42a5e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "The capital city blends modern skyscrapers like the Kingdom Centre with historic sites such as Masmak Fortress. Visit the National Museum to learn about Saudi history or explore the vibrant local markets (souqs).",
+                    link: "#"
+                },
+                {
+                    title: "Jeddah",
+                    location: "Makkah Province",
+                    image: "https://images.unsplash.com/photo-1567808291549-f5c10d37b607?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "Known as the 'Bride of the Red Sea', Jeddah is a cosmopolitan city with beautiful coral architecture in its historic Al-Balad district. The Corniche offers stunning sea views and the King Fahd Fountain is the tallest of its kind in the world.",
+                    link: "#"
+                },
+                {
+                    title: "Edge of the World",
+                    location: "Riyadh Province",
+                    image: "https://images.unsplash.com/photo-1581866339067-afe0f42a5e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "This dramatic escarpment offers breathtaking views over the surrounding plain. The limestone cliffs drop suddenly for hundreds of meters, creating the illusion of standing at the edge of the world. A popular spot for hiking and camping.",
+                    link: "#"
+                },
+                {
+                    title: "Farasan Islands",
+                    location: "Jizan Province",
+                    image: "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "A pristine archipelago in the Red Sea known for its coral reefs, mangrove forests, and diverse marine life. Perfect for diving, snorkeling, and bird watching. The islands also feature historic Ottoman and Portuguese ruins.",
+                    link: "#"
+                },
+                {
+                    title: "Abha",
+                    location: "Asir Province",
+                    image: "https://images.unsplash.com/photo-1581866339067-afe0f42a5e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "The capital of Asir Province is known for its cool climate, green mountains, and traditional mud houses decorated with colorful geometric patterns. Visit the Habala Village (Hanging Village) and the Asir National Park for stunning views.",
+                    link: "#"
+                },
+                {
+                    title: "Mada'in Saleh",
+                    location: "Medina Province",
+                    image: "https://images.unsplash.com/photo-1580502304784-8985b7eb7260?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "Also known as Al-Hijr, this archaeological site was the southernmost settlement of the Nabatean kingdom. It features over 100 well-preserved tombs with elaborate facades carved into rock formations.",
+                    link: "#"
+                },
+                {
+                    title: "Red Sea Project",
+                    location: "Tabuk Province",
+                    image: "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "A luxury tourism destination being developed along Saudi Arabia's west coast. When completed, it will feature pristine beaches, luxury resorts, and conservation areas across 50 islands and 34,000 square kilometers.",
+                    link: "#"
+                },
+                {
+                    title: "Diriyah",
+                    location: "Riyadh Province",
+                    image: "https://images.unsplash.com/photo-1581866339067-afe0f42a5e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    description: "The original home of the Saudi royal family and the first Saudi state. The historic mud-brick city of At-Turaif is a UNESCO World Heritage Site and is being restored as a major cultural destination.",
+                    link: "#"
+                }
+            ];
+
+            // Display all places initially
+            displayPlaces(places);
+
+            // Search functionality
+            document.getElementById('search-btn').addEventListener('click', searchPlaces);
+            document.getElementById('search-input').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchPlaces();
+                }
+            });
+
+            function searchPlaces() {
+                const searchTerm = document.getElementById('search-input').value.toLowerCase();
+                const filteredPlaces = places.filter(place => 
+                    place.title.toLowerCase().includes(searchTerm) || 
+                    place.location.toLowerCase().includes(searchTerm) ||
+                    place.description.toLowerCase().includes(searchTerm)
+                );
+                displayPlaces(filteredPlaces);
+            }
+
+            function displayPlaces(placesToDisplay) {
+                const placesContainer = document.getElementById('places-container');
+                placesContainer.innerHTML = '';
+
+                if (placesToDisplay.length === 0) {
+                    placesContainer.innerHTML = '<p style="grid-column:1/-1; text-align:center;">No places found matching your search.</p>';
+                    return;
+                }
+
+                placesToDisplay.forEach(place => {
+                    const placeCard = document.createElement('div');
+                    placeCard.className = 'place-card';
+                    placeCard.innerHTML = `
+                        <img src="${place.image}" alt="${place.title}" class="place-img">
+                        <div class="place-info">
+                            <h3 class="place-title">${place.title}</h3>
+                            <p class="place-location"><i class="fas fa-map-marker-alt"></i> ${place.location}</p>
+                            <p class="place-description">${place.description}</p>
+                            <a href="${place.link}" class="btn">Learn More</a>
+                        </div>
+                    `;
+                    placesContainer.appendChild(placeCard);
+                });
+            }
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
